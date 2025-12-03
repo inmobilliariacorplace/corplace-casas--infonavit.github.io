@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CORPLACE | Soluciones para casas Infonavit en cualquier condición</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Asesoría y acompañamiento para propietarios de casas Infonavit con adeudos, vandalizadas, abandonadas o en proceso de venta.">
+  <style>
+    :root{
+      --primary:#2563eb;
+      --primary-dark:#1d4ed8;
+      --accent:#fbbf24;
+      --bg:#0b1220;
+      --card:#020617;
+      --soft:#111827;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --danger:#f97373;
+      --pill-bg:#f9fafb;
+      --pill-text:#111827;
+    }
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    body{
+      background:radial-gradient(circle at top,#1f2937 0,#020617 55%,#000 100%);
+      color:var(--text);
+      line-height:1.5;
+    }
+    .page{
+      max-width:1050px;
+      margin:0 auto;
+      padding:16px;
+    }
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .logo{
+      font-weight:800;
+      font-size:1.4rem;
+      letter-spacing:1px;
+    }
+    .logo span{
+      color:var(--accent);
+    }
+    .tagline{
+      text-align:right;
+      font-size:0.78rem;
+      color:var(--muted);
+    }
+    /* BARRA DE TELÉFONOS MUY VISIBLE */
+    .phone-bar{
+      margin-top:10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+    .phone-chip{
+      background:linear-gradient(135deg,#f97316,#facc15);
+      color:#111827;
+      padding:6px 14px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:0.9rem;
+      box-shadow:0 8px 16px rgba(0,0,0,.45);
+      display:flex;
+      align-items:center;
+      gap:6px;
+      border:2px solid rgba(15,23,42,.7);
+    }
+    .phone-chip span.emoji{
+      font-size:1.1rem;
+    }
+
+    /* HERO */
+    .hero{
+      margin:18px 0;
+      padding:18px;
+      border-radius:22px;
+      background:radial-gradient(circle at top left,#1d4ed8 0,#020617 50%);
+      display:grid;
+      grid-template-columns:1.2fr 1fr;
+      gap:18px;
+      box-shadow:0 20px 40px rgba(15,23,42,.9);
+      border:1px solid rgba(148,163,184,.45);
+    }
+    .hero-title{
+      font-size:1.7rem;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+    .hero-title span{
+      color:var(--accent);
+    }
+    .hero-text{
+      font-size:0.95rem;
+      color:#e5e7eb;
+      margin-bottom:12px;
+      max-width:530px;
+    }
+    .hero-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:14px;
+      font-size:0.78rem;
+    }
+    .hero-tag{
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(15,23,42,.7);
+      border:1px solid rgba(148,163,184,.7);
+      backdrop-filter:blur(6px);
+    }
+    .hero-cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:6px;
+    }
+    .btn{
+      border:none;
+      border-radius:999px;
+      padding:9px 16px;
+      font-size:0.9rem;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      white-space:nowrap;
+    }
+    .btn-whatsapp{
+      background:#22c55e;
+      color:#022c22;
+      box-shadow:0 8px 18px rgba(22,163,74,.55);
+    }
+    .btn-whatsapp:hover{transform:translateY(-1px);}
+    .btn-ghost{
+      background:transparent;
+      border:1px solid rgba(226,232,240,.8);
+      color:#e5e7eb;
+    }
+    .btn-ghost:hover{
+      background:rgba(15,23,42,.7);
+    }
+
+    .hero-numbers{
+      margin-top:8px;
+      font-size:0.85rem;
+      color:#e5e7eb;
+    }
+    .hero-numbers strong{
+      color:var(--accent);
+      font-weight:800;
+    }
+
+    /* LADO DERECHO HERO: BLOQUE IMAGENES */
+    .hero-visual{
+      display:grid;
+      gap:8px;
+      grid-template-rows:1.7fr 1fr;
+    }
+    .hero-main-photo{
+      border-radius:18px;
+      background-image:
+        linear-gradient(135deg,rgba(8,47,73,.7),rgba(15,23,42,.9)),
+        linear-gradient(135deg,#facc15,#f97316);
+      background-blend-mode:overlay;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:flex-end;
+      padding:12px;
+      box-shadow:0 12px 22px rgba(0,0,0,.8);
+    }
+    .hero-main-photo::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right,rgba(15,23,42,.85),rgba(15,23,42,.3)),
+        linear-gradient(to top,rgba(0,0,0,.4),transparent);
+      opacity:.9;
+    }
+    .hero-main-caption{
+      position:relative;
+      z-index:2;
+      font-size:0.8rem;
+    }
+    .hero-main-caption strong{
+      display:block;
+      font-size:0.9rem;
+      margin-bottom:2px;
+    }
+    .hero-main-caption span{
+      color:#cbd5f5;
+      font-size:0.78rem;
+    }
+
+    .hero-thumbs{
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      gap:8px;
+    }
+    .thumb{
+      border-radius:14px;
+      padding:8px;
+      font-size:0.75rem;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:flex-end;
+      box-shadow:0 8px 18px rgba(0,0,0,.7);
+    }
+    .thumb-1{
+      background:linear-gradient(135deg,#f97316,#fb7185);
+    }
+    .thumb-2{
+      background:linear-gradient(135deg,#22c55e,#0ea5e9);
+    }
+    .thumb span{
+      position:relative;
+      z-index:2;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .layout{
+      display:grid;
+      grid-template-columns:1.15fr 0.95fr;
+      gap:18px;
+      margin-bottom:24px;
+    }
+    .card{
+      background:var(--soft);
+      border-radius:18px;
+      padding:14px;
+      border:1px solid rgba(31,41,55,.8);
+      box-shadow:0 12px 26px rgba(0,0,0,.75);
+      margin-bottom:12px;
+    }
+    h2{
+      font-size:1.05rem;
+      margin-bottom:6px;
+    }
+    .note{
+      font-size:0.78rem;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .check-list{
+      list-style:none;
+      font-size:0.87rem;
+    }
+    .check-list li{
+      margin-bottom:6px;
+      display:flex;
+      gap:8px;
+      align-items:flex-start;
+    }
+    .check-icon{
+      font-size:1rem;
+      margin-top:1px;
+      color:#4ade80;
+    }
+    .alert{
+      margin-top:8px;
+      font-size:0.8rem;
+      padding:8px 10px;
+      border-radius:12px;
+      background:rgba(127,29,29,.2);
+      border:1px solid rgba(248,113,113,.7);
+      color:#fecaca;
+    }
+
+    /* GALERÍA CASAS */
+    .gallery{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      font-size:0.76rem;
+    }
+    .gallery-item{
+      background:linear-gradient(135deg,#0f172a,#020617);
+      border-radius:14px;
+      padding:8px;
+      border:1px solid rgba(55,65,81,.9);
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,.8);
+    }
+    .gallery-photo{
+      border-radius:10px;
+      height:90px;
+      margin-bottom:6px;
+      background-size:cover;
+      background-position:center;
+      background-image:linear-gradient(135deg,#6b7280,#111827);
+    }
+    .gallery-item strong{
+      display:block;
+      margin-bottom:2px;
+      color:#e5e7eb;
+    }
+    .gallery-item span{
+      color:var(--muted);
+    }
+
+    /* TESTIMONIOS */
+    .testimonials{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:6px;
+      font-size:0.8rem;
+    }
+    .testi{
+      background:rgba(15,23,42,.8);
+      border-radius:14px;
+      padding:8px 10px;
+      border:1px dashed rgba(148,163,184,.7);
+    }
+    .testi strong{
+      display:block;
+      margin-bottom:2px;
+    }
+
+    /* FAQ */
+    .faq-item{
+      margin-bottom:8px;
+      font-size:0.8rem;
+    }
+    .faq-item strong{
+      display:block;
+      margin-bottom:2px;
+    }
+
+    /* LADO DERECHO – FORMULARIO */
+    .right-tag{
+      font-size:0.8rem;
+      color:var(--accent);
+      font-weight:700;
+      margin-bottom:4px;
+    }
+    .small-label{
+      font-size:0.74rem;
+      color:var(--muted);
+      margin-bottom:3px;
+      margin-top:4px;
+    }
+    .inp{
+      width:100%;
+      padding:7px 9px;
+      border-radius:10px;
+      border:1px solid #4b5563;
+      background:#020617;
+      color:#e5e7eb;
+      font-size:0.8rem;
+      margin-bottom:4px;
+    }
+    .inp::placeholder{
+      color:#6b7280;
+    }
+    .inp:focus{
+      outline:none;
+      border-color:var(--primary);
+      box-shadow:0 0 0 1px rgba(37,99,235,.6);
+    }
+    .btn-send{
+      width:100%;
+      margin-top:6px;
+      padding:9px 12px;
+      border-radius:999px;
+      border:none;
+      background:linear-gradient(135deg,#22c55e,#4ade80);
+      color:#052e16;
+      font-weight:800;
+      font-size:0.9rem;
+      cursor:pointer;
+      text-align:center;
+      text-decoration:none;
+      display:inline-block;
+      box-shadow:0 10px 20px rgba(22,163,74,.7);
+    }
+    .btn-send.secondary{
+      background:linear-gradient(135deg,#f97316,#fb923c);
+      color:#111827;
+      box-shadow:0 10px 20px rgba(248,113,113,.55);
+    }
+    .legal{
+      font-size:0.7rem;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    footer{
+      text-align:center;
+      font-size:0.7rem;
+      color:var(--muted);
+      margin:14px 0 6px;
+    }
+
+    /* RESPONSIVO */
+    @media(max-width:820px){
+      .hero{
+        grid-template-columns:1fr;
+      }
+      .layout{
+        grid-template-columns:1fr;
+      }
+      header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:4px;
+      }
+      .phone-bar{
+        justify-content:flex-start;
+      }
+      .gallery{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+    @media(max-width:540px){
+      .gallery{
+        grid-template-columns:1fr;
+      }
+      .hero-title{
+        font-size:1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="logo">CORPLACE <span>Infonavit</span></div>
+        <div class="tagline">
+          Asesoría y gestión en temas Infonavit<br>
+          <small>No somos inmobiliaria ni institución de gobierno.</small>
+        </div>
+      </div>
+
+      <div class="phone-bar">
+        <div class="phone-chip">
+          <span class="emoji">📞</span> 33 1790 4964
+        </div>
+        <div class="phone-chip">
+          <span class="emoji">📲</span> 33 2237 1057
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">
+          ¿Tu casa Infonavit está <span>vandalizada, abandonada o llena de adeudos</span>?
+        </h1>
+        <p class="hero-text">
+          En CORPLACE te acompañamos paso a paso para revisar tu caso, valorar tu propiedad y buscar una solución real:
+          venta, regularización o salida ordenada. Todo con información clara y sin promesas irreales.
+        </p>
+
+        <div class="hero-tags">
+          <span class="hero-tag">Casas con adeudos de predial, agua o luz</span>
+          <span class="hero-tag">Propiedades abandonadas o vandalizadas</span>
+          <span class="hero-tag">Acompañamiento hasta notaría</span>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-whatsapp" href="https://wa.me/523317904964?text=Hola%20vengo%20de%20la%20p%C3%A1gina%20de%20casas%20Infonavit%20con%20problemas.%20Quiero%20informaci%C3%B3n." target="_blank" rel="noopener">
+            Enviar WhatsApp ahora
+          </a>
+          <a class="btn btn-ghost" href="mailto:Fraank79@hotmail.com?subject=Consulta%20por%20casa%20Infonavit&body=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20mi%20casa%20Infonavit.">
+            Escribir por correo
+          </a>
+        </div>
+
+        <div class="hero-numbers">
+          También puedes marcar directamente: <strong>33 1790 4964</strong> o <strong>33 2237 1057</strong>.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-main-photo">
+          <div class="hero-main-caption">
+            <strong>Casas Infonavit en cualquier condición</strong>
+            <span>Vandalizadas, abandonadas o con adeudos. Analizamos tu caso y buscamos una salida real.</span>
+          </div>
+        </div>
+        <div class="hero-thumbs">
+          <div class="thumb thumb-1">
+            <span>🏚️ Casa dañada<br>Revisión de adeudos y viabilidad de venta.</span>
+          </div>
+          <div class="thumb thumb-2">
+            <span>🏠 Casa recuperable<br>Opciones para regularizar y volver a habitar o vender.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <!-- IZQUIERDA -->
+      <div>
+        <div class="card">
+          <h2>¿En qué te ayudamos exactamente?</h2>
+          <p class="note">Asesoría personalizada en situaciones reales, no teoría.</p>
+          <ul class="check-list">
+            <li>
+              <span class="check-icon">✔</span>
+              <span>Revisamos el estado de tu crédito Infonavit y los adeudos relacionados con la propiedad.</span>
+            </li>
+            <li>
+              <span class="check-icon">✔</span>
+              <span>Analizamos si es viable vender, regularizar o buscar otra alternativa legal.</span>
+            </li>
+            <li>
+              <span class="check-icon">✔</span>
+              <span>Te explicamos opciones con lenguaje sencillo, para que tomes decisiones con calma.</span>
+            </li>
+            <li>
+              <span class="check-icon">✔</span>
+              <span>Te acompañamos durante el proceso con compradores y notaría, cuando aplica.</span>
+            </li>
+          </ul>
+
+          <div class="alert">
+            <strong>Importante:</strong> CORPLACE brinda asesoría y acompañamiento. No somos banco, no compramos casas de forma directa y no pertenecemos a Infonavit ni a ninguna dependencia de gobierno.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ejemplos visuales de los casos que vemos</h2>
+          <p class="note">Representaciones de diferentes situaciones de casas Infonavit.</p>
+          <div class="gallery">
+            <div class="gallery-item">
+              <div class="gallery-photo"></div>
+              <strong>Casa vandalizada</strong>
+              <span>Paredes grafiteadas, vidrios rotos, años de abandono.</span>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-photo"></div>
+              <strong>Casa con adeudos</strong>
+              <span>Servicios, predial y otras cuentas pendientes.</span>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-photo"></div>
+              <strong>Casa recuperable</strong>
+              <span>Con potencial de venta o regularización con el acompañamiento adecuado.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Comentarios de personas que hemos orientado</h2>
+          <div class="testimonials">
+            <div class="testi">
+              <strong>“Pensé que ya no tenía solución”</strong>
+              Mi casa llevaba años abandonada y llena de adeudos. Me explicaron con claridad qué se podía hacer y dimos el primer paso.<br>
+              <em>Mariana – Guadalajara</em>
+            </div>
+            <div class="testi">
+              <strong>“Pude vender aun con problemas”</strong>
+              No me prometieron milagros, pero revisamos el caso y encontramos una forma de colocar la propiedad con un comprador real.<br>
+              <em>Carlos – Tonalá</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Preguntas frecuentes</h2>
+          <div class="faq-item">
+            <strong>¿Cobran por revisar mi caso?</strong>
+            Dependiendo de la complejidad del caso y el servicio requerido. Te decimos con claridad antes de avanzar, sin letras chiquitas.
+          </div>
+          <div class="faq-item">
+            <strong>¿Pueden garantizar que se venda mi casa?</strong>
+            No hacemos promesas irreales. Evaluamos tu caso y, si es viable, te acompañamos para buscar compradores.
+          </div>
+          <div class="faq-item">
+            <strong>¿Trabajan solo en Guadalajara?</strong>
+            Nos enfocamos en Jalisco y en especial zona metropolitana de Guadalajara. Pregunta por tu zona.
+          </div>
+          <div class="faq-item">
+            <strong>¿Son inmobiliaria o despacho de gobierno?</strong>
+            No. Somos un equipo privado de asesoría y acompañamiento en temas relacionados con viviendas financiadas con Infonavit.
+          </div>
+        </div>
+      </div>
+
+      <!-- DERECHA -->
+      <div>
+        <div class="card">
+          <div class="right-tag">Formulario de contacto rápido</div>
+          <p class="note">Comparte los datos básicos y te respondemos por WhatsApp o correo.</p>
+
+          <div class="small-label">Nombre completo</div>
+          <input class="inp" type="text" placeholder="Escribe tu nombre">
+
+          <div class="small-label">Ciudad / Estado</div>
+          <input class="inp" type="text" placeholder="Ej. Guadalajara, Jalisco">
+
+          <div class="small-label">Número de crédito (si lo tienes)</div>
+          <input class="inp" type="text" placeholder="Opcional, pero ayuda mucho">
+
+          <div class="small-label">Describe brevemente tu situación</div>
+          <input class="inp" type="text" placeholder="Ej. Casa abandonada con adeudos, quiero ver opciones">
+
+          <a class="btn-send" href="https://wa.me/523317904964?text=Hola%2C%20vengo%20del%20formulario%20de%20casas%20Infonavit%20con%20problemas.%20Quiero%20que%20revisen%20mi%20caso." target="_blank" rel="noopener">
+            Enviar datos por WhatsApp
+          </a>
+
+          <a class="btn-send secondary" href="mailto:Fraank79@hotmail.com?subject=Formulario%20casas%20Infonavit&body=Hola%2C%20acabo%20de%20llenar%20el%20formulario%20en%20la%20p%C3%A1gina%20y%20quiero%20asesor%C3%ADa%20sobre%20mi%20casa%20Infonavit." target="_blank" rel="noopener">
+            Enviar datos por correo
+          </a>
+
+          <p class="legal">
+            La información que compartas será utilizada únicamente para analizar tu caso y brindarte orientación.
+            CORPLACE es un servicio independiente; no somos Infonavit, banco ni autoridad de gobierno.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      CORPLACE – Asesoría y acompañamiento en temas Infonavit. No somos institución financiera ni de gobierno.
+    </footer>
+  </div>
+</body>
+</html>
